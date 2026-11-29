@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Bhavya Goyal — AI/ML researcher and engineer." />
+    <link rel="icon" type="image/png" href="assets/logo.png" />
+    <title>Bhavya Goyal — AI/ML Researcher</title>
+    <style>
+      :root { --ink: #142033; --muted: #667085; --line: #dde4ee; --accent: #2563b8; --paper: #f7f9fc; --surface: #ffffff; }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body { margin: 0; color: var(--ink); background: var(--paper); font-family: Georgia, "Times New Roman", serif; font-size: 18px; line-height: 1.62; }
+      a { color: var(--accent); text-underline-offset: 3px; }
+      a:hover { color: #0f172a; }
+      .shell { width: min(100% - 40px, 820px); margin: 0 auto; }
+      header { border-top: 5px solid var(--ink); border-bottom: 1px solid var(--line); background: rgba(255, 255, 255, .76); }
+      .nav { min-height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+      .name { color: var(--ink); font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 1.05rem; font-weight: 650; letter-spacing: -.035em; text-decoration: none; }
+      nav { display: flex; gap: 18px; font-family: Arial, sans-serif; font-size: .88rem; }
+      nav a { color: var(--muted); text-decoration: none; }
+      main { padding: 70px 0 34px; }
+      .intro { display: grid; grid-template-columns: 1fr 190px; align-items: start; gap: 38px; max-width: 760px; margin-bottom: 68px; }
+      .intro-copy { min-width: 0; }
+      .portrait { width: 190px; aspect-ratio: 1; object-fit: cover; object-position: 92% center; border-radius: 50%; border: 5px solid var(--surface); box-shadow: 0 8px 28px rgba(26, 52, 92, .13); }
+      .eyebrow, .label { color: var(--muted); font-family: Arial, sans-serif; font-size: .76rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+      h1 { max-width: 720px; margin: 10px 0 20px; font-size: clamp(2.5rem, 7vw, 4.7rem); letter-spacing: -.06em; line-height: .98; font-weight: 400; }
+      .lede { max-width: 650px; margin: 0; font-size: 1.25rem; line-height: 1.55; }
+      .links { display: flex; flex-wrap: wrap; gap: 10px 21px; margin: 28px 0 0; font-family: Arial, sans-serif; font-size: .92rem; }
+      section { border-top: 1px solid var(--line); padding: 38px 0 12px; }
+      h2 { margin: 0 0 25px; font-family: Arial, sans-serif; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; }
+      h3 { margin: 0 0 6px; font-size: 1.25rem; line-height: 1.25; font-weight: 700; letter-spacing: -.015em; }
+      .company-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+      .company-logo { display: block; max-width: 82px; height: 23px; object-fit: contain; object-position: left center; }
+      .company-logo.mythyaverse { width: 32px; height: 32px; max-width: none; }
+      .company-logo-frame { display: inline-flex; align-items: center; height: 29px; padding: 4px 7px; border-radius: 5px; background: #151515; }
+      .company-logo-frame .company-logo { height: 20px; }
+      .item { display: grid; grid-template-columns: 155px 1fr; gap: 25px; padding: 0 0 31px; }
+      .when { color: var(--muted); font-family: Arial, sans-serif; font-size: .82rem; line-height: 1.45; padding-top: 4px; }
+      .role { margin: 0 0 9px; color: var(--muted); font-family: Arial, sans-serif; font-size: .9rem; }
+      p { margin: 0; }
+      .details { margin: 10px 0 0; padding-left: 20px; }
+      .details li + li { margin-top: 4px; }
+      .project { padding-bottom: 30px; }
+      .project p { max-width: 670px; }
+      .tags { margin-top: 9px; color: var(--muted); font-family: Arial, sans-serif; font-size: .82rem; line-height: 1.5; }
+      .skills { display: grid; grid-template-columns: 145px 1fr; gap: 10px 22px; margin: 0; }
+      .skills dt { color: var(--muted); font-family: Arial, sans-serif; font-size: .84rem; }
+      .skills dd { margin: 0; }
+      footer { padding: 28px 0 56px; color: var(--muted); font-family: Arial, sans-serif; font-size: .8rem; }
+      .cursor-dot, .cursor-ring { display: none; }
+      @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+        body, a { cursor: none; }
+        .cursor-dot, .cursor-ring { display: block; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 20; border-radius: 50%; transform: translate(-50%, -50%); }
+        .cursor-dot { width: 7px; height: 7px; background: var(--accent); }
+        .cursor-ring { width: 31px; height: 31px; border: 1.5px solid rgba(37, 99, 184, .6); transition: width .2s ease, height .2s ease, border-color .2s ease, background .2s ease; }
+        .cursor-ring.is-hovering { width: 45px; height: 45px; border-color: var(--accent); background: rgba(37, 99, 184, .09); }
+      }
+      @media (max-width: 600px) { body { font-size: 17px; } .shell { width: min(100% - 32px, 820px); } .nav { min-height: 58px; } nav { gap: 12px; font-size: .78rem; } main { padding-top: 48px; } .intro { grid-template-columns: 1fr; gap: 24px; margin-bottom: 48px; } .portrait { width: 145px; grid-row: 1; } .item { display: block; padding-bottom: 28px; } .when { margin-bottom: 8px; } .skills { display: block; } .skills dt { margin-top: 15px; } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="shell nav">
+        <a class="name" href="#top">Bhavya Goyal</a>
+        <nav aria-label="Primary navigation">
+          <a href="#work">Work</a>
+          <a href="#projects">Projects</a>
+          <a href="blogs.html">Blog</a>
+          <a href="#skills">Skills</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="shell">
+      <div class="intro">
+        <div class="intro-copy">
+          <div class="eyebrow">Mumbai, India</div>
+          <h1>Bhavya Goyal</h1>
+          <p class="lede">I like reading papers and I’m curious about applied mathematics, machine learning, and deep learning.</p>
+          <div class="links">
+            <a href="mailto:bhavyagoyal.research@gmail.com">Email</a>
+            <a href="https://www.linkedin.com/in/bhavya-goyal777" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a href="https://github.com/BhavyaGoyal777" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://x.com/777BHAVYA" target="_blank" rel="noreferrer">X / Twitter</a>
+          </div>
+        </div>
+        <img class="portrait" src="assets/bhavya-goyal.jpg" alt="Bhavya Goyal" />
+      </div>
+
+      <section id="currently">
+        <h2>Currently</h2>
+        <article class="project">
+          <h3><a href="https://deep-learning-alchemy.github.io/" target="_blank" rel="noreferrer">CS 312: Deep Learning Alchemy</a></h3>
+          <p>Working through Stanford’s Fall 2026 course alongside my research and engineering work.</p>
+        </article>
+      </section>
+
+      <section id="work">
+        <h2>Experience</h2>
+        <article class="item">
+          <div class="when">Aug 2026 — Present</div>
+          <div>
+            <h3 class="company-heading">Applied Scientist Intern · <a href="https://glance.com/" target="_blank" rel="noreferrer">Glance</a> <img class="company-logo" src="assets/companies/glance.webp" alt="" /></h3>
+            <ul class="details">
+              <li>Built ground-truth annotation pipelines with open-vocabulary detection and VLM-based re-ranking to train RF-DETR.</li>
+              <li>Currently working on image search.</li>
+              <li>Developed an attribute-aware multimodal retrieval pipeline spanning segmentation, attribute extraction, constrained search, and re-ranking.</li>
+              <li>Ran structured ablations and benchmarking, improving offline retrieval evaluation by 4%.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="item">
+          <div class="when">Mar 2026 — Aug 2026</div>
+          <div>
+            <h3 class="company-heading">AI Research Intern · <a href="https://lexsi.ai/" target="_blank" rel="noreferrer">Lexsi Labs</a> <span class="company-logo-frame"><img class="company-logo" src="assets/companies/lexsi.svg" alt="" /></span></h3>
+            <ul class="details">
+              <li>Contributed to <a href="https://aligntune.lexsi.ai/" target="_blank" rel="noreferrer">AlignTune v2</a>, combining TRL, Unsloth, Evolution Strategy backends, PEFT, RLVR, distillation, tokenizer extension, and model merging.</li>
+              <li>Built reproducible LLM post-training workflows for alignment and domain adaptation.</li>
+              <li>Investigated cross-lingual safety transfer through activation steering and mechanistic interpretability.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="item">
+          <div class="when">Apr 2025 — Jul 2025</div>
+          <div>
+            <h3 class="company-heading">ML Intern · <a href="https://mythyaverse.com/" target="_blank" rel="noreferrer">MythyaVerse</a> <img class="company-logo mythyaverse" src="assets/companies/mythyaverse.webp" alt="" /></h3>
+            <ul class="details">
+              <li>Fine-tuned vision-language models for handwritten OCR with parameter-efficient and distributed training.</li>
+              <li>Developed OCR evaluation pipelines using character and word error rates, edit distance, and text-similarity measures.</li>
+            </ul>
+          </div>
+        </article>
+      </section>
+
+      <section id="projects">
+        <h2>Selected projects</h2>
+        <article class="project">
+          <h3>Paper Implementations</h3>
+          <p>PyTorch implementations of LLaMA, GPT-2, Mixtral, DPO/ORPO/SPO, ViTs, DDPM, flow matching, GAN/WGAN, and VAE/β-VAE to study generative modeling and LLM post-training.</p>
+          <div class="tags">PyTorch · Hugging Face · Unsloth · PEFT · BitsAndBytes · DDP</div>
+        </article>
+        <article class="project">
+          <h3>Vision-Language-Action Models with Flow Matching <span class="role">· Ongoing</span></h3>
+          <p>An ongoing project building a lightweight VLA model using a pretrained vision-language backbone and custom action head for robotic manipulation, evaluated on the LIBERO benchmark.</p>
+          <div class="tags">PyTorch · SmolVLM · LeRobot · LIBERO · Ongoing</div>
+        </article>
+        <article class="project">
+          <h3>Conditional Polygon Colorization</h3>
+          <p>A text-guided conditional UNet using CLIP embeddings and a composite perceptual loss for more consistent polygon colorization.</p>
+          <div class="tags">PyTorch · CLIP · Hugging Face · Weights &amp; Biases</div>
+        </article>
+      </section>
+
+      <section id="skills">
+        <h2>Tools &amp; interests</h2>
+        <dl class="skills">
+          <dt>Languages</dt><dd>Python</dd>
+          <dt>ML / AI</dt><dd>PyTorch, Transformers, LLMs, VLMs, Diffusion Models, GANs, VAEs, SFT, DPO, ORPO</dd>
+          <dt>GenAI</dt><dd>Hugging Face, vLLM, PEFT, Unsloth</dd>
+          <dt>Evaluation</dt><dd>Pandas, NumPy, Scikit-learn, Matplotlib, SciPy, LM-Eval</dd>
+          <dt>Education</dt><dd>B.Tech. in Artificial Intelligence and Machine Learning, Dwarkadas J. Sanghvi College of Engineering (2023 — Present)</dd>
+        </dl>
+      </section>
+    </main>
+    <footer class="shell">© 2026 Bhavya Goyal</footer>
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-ring" aria-hidden="true"></div>
+    <script>
+      const dot = document.querySelector('.cursor-dot');
+      const ring = document.querySelector('.cursor-ring');
+      let ringX = -100, ringY = -100, pointerX = -100, pointerY = -100;
+      const isFinePointer = window.matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)').matches;
+
+      if (isFinePointer) {
+        document.addEventListener('pointermove', (event) => {
+          pointerX = event.clientX;
+          pointerY = event.clientY;
+          dot.style.transform = `translate(${pointerX}px, ${pointerY}px) translate(-50%, -50%)`;
+        });
+        document.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('pointerenter', () => ring.classList.add('is-hovering'));
+          link.addEventListener('pointerleave', () => ring.classList.remove('is-hovering'));
+        });
+        const followCursor = () => {
+          ringX += (pointerX - ringX) * .16;
+          ringY += (pointerY - ringY) * .16;
+          ring.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%, -50%)`;
+          requestAnimationFrame(followCursor);
+        };
+        followCursor();
+      }
+    </script>
+  </body>
+</html>
